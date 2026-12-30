@@ -77,6 +77,6 @@ Keep the procedure to the four phases. Do not add `TRY`/`CATCH`, `THROW`, `RAISE
 SET XACT_ABORT ON;
 
 BEGIN TRANSACTION;
--- Removal and writing occur here.
+-- Removal and write commit together so a reader never sees an empty or partial table.
 COMMIT TRANSACTION;
 ```
