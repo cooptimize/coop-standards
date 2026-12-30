@@ -54,7 +54,7 @@ FROM #FinalSales AS fs;
 
 ## Comment standards
 
-Explain why a non-obvious choice exists; do not narrate the SQL. Phase comments are allowed to separate long procedures.
+Explain why a non-obvious choice exists; do not narrate the SQL. SQL Conventions defines how coop fences its changes and tidies old comments. Phase comments are allowed to separate long procedures, and tidying keeps them.
 
 ```sql
 -- A full refresh requires the prior snapshot to be removed.
