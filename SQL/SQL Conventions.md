@@ -88,7 +88,7 @@ WITH
 The code says what it does; a comment says why it exists.
 
 - Use only line comments (`-- ...`), never block comments (`/* ... */`).
-- A comment gives the reason a change was asked for or why a non-obvious choice exists. Coop never writes what the code returns, even to introduce the reason, or how a function or expression works.
+- A comment gives the reason a change was asked for, why a non-obvious choice exists, or why the code departs from a standard; that last kind stays beside the code for as long as the departure does. Coop never writes what the code returns, even to introduce the reason, or how a function or expression works.
 - Comments that another standard requires stay; they are not what-comments for this rule. Examples are function evidence, the tested condition in an `EXISTS` comment, `--Keys`, `--Attributes`, and `--Numbers` in Gold views, and D365 enum and choice labels. Phase comments in long Gold stored procedures also stay.
 - Coop fences each change it makes to a SQL module or table change script, even a single line, between `-- > Begin <Name> via coop <YYYY-MM-DD>` and `-- < End <Name> via coop <YYYY-MM-DD>`. The fence wraps only lines whose content coop added or changed, not lines where only alignment changed, and marks them as AI-written for that person and date. The first comment inside is only the person's business reason, in one or two lines; it never opens with the result, such as "Active items let purchasing ...".
 - `<Name>` is the project's `git config user.name`, exactly as set. If unset, coop asks once for the name for shared code. Never use a nickname, role, or placeholder such as "user", even when the person asked coop to use it.
@@ -103,6 +103,11 @@ WITH
 -- Purchasing reorders from this list and kept buying discontinued items.
     ,ActiveItems AS (...)
 -- < End Alex via coop 2026-12-30
+```
+
+```sql
+-- Sales asked for this join in the view until the nightly load carries the region.
+    LEFT JOIN dim.Region AS reg
 ```
 
 ```sql
@@ -211,7 +216,7 @@ WHERE NOT EXISTS (...)
 - Whether `<Name>` in a coop fence is the full name or only the first name, whether a one-line change needs the full fence, and whether the coop comment rules extend to DAX, M, TMDL, and reports.
 - What the fence says when the person gave no reason for the change.
 - Where the fence goes in a new module, and how to mark a change that only removes code.
-- When one request changes several places in a module: repeat the why in every fence, or write it once in the first.
+- When one request changes several places in a module: repeat the why in every fence, or write it once in the first. Until decided, every fence repeats it.
 - Whether earlier one-line `-- coop <date> for <user>: ...` markers move to the history block like a fence.
 - Whether tidying removes commented-out code.
 
