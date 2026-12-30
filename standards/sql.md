@@ -80,12 +80,14 @@ WITH
 
 ### Comments standards
 
-- Use only line comments in SQL: `-- ...`. Do not use block comments such as `/* ... */`.
-- Comments explain why: the reason a change was asked for, or why a non-obvious choice exists. Coop never writes a comment that only says what the code does. Function evidence comments and `EXISTS` comments count as why; phase comments stay allowed in long Gold stored procedures.
-- Coop fences each change it makes to a SQL module or table change script, even a single line, between `-- > Begin <Name> via coop <YYYY-MM-DD>` and `-- < End <Name> via coop <YYYY-MM-DD>`. The fence marks code written by AI for that person on that date. The first comment inside says why the person asked, in their business terms, in one or two lines.
-- `<Name>` is the project's `git config user.name`, exactly as set. If it is unset, coop asks the person once for the name to put in shared code. It is never a nickname, role, or placeholder such as "user" or "boss", even when the person asked coop to call them that.
-- Do not layer comments. When coop edits a module, it deletes that module's comments that only say what and those that no longer match the code. It removes the `Begin` and `End` lines of every earlier fence, whoever's it is, and moves each why that is still true to a `-- History` block after the last statement, before any closing `GO`, one line each. A why that is no longer true is deleted. When in doubt, keep less narrative.
-- Tidying is part of the edit the person approves: coop's plan lists the comments it will delete or move. Tidying never changes code and never reaches modules coop is not editing.
+The code says what it does; a comment says why it exists.
+
+- Use only line comments (`-- ...`), never block comments (`/* ... */`).
+- A comment gives the reason a change was asked for or why a non-obvious choice exists. Coop never writes what the code returns, even to introduce the reason, or how a function or expression works. Function evidence comments and `EXISTS` comments count as why, but a function the request itself calls for gets none; phase comments stay allowed in long Gold stored procedures.
+- Coop fences each change it makes to a SQL module or table change script, even a single line, between `-- > Begin <Name> via coop <YYYY-MM-DD>` and `-- < End <Name> via coop <YYYY-MM-DD>`. The fence wraps only the lines coop added or changed and marks them as AI-written for that person and date. The first comment inside is only the person's business reason, in one or two lines.
+- `<Name>` is the project's `git config user.name`, exactly as set. If unset, coop asks once for the name for shared code. Never use a nickname, role, or placeholder such as "user", even when the person asked coop to use it.
+- Do not layer comments. When coop edits a module, it deletes the module's comments that only say what or no longer match the code. It removes every earlier fence's `Begin` and `End` lines, whoever's it is, and moves each why that is still true to a `-- History` block at the end of the module, before any closing `GO`, one line each, and deletes the rest. When in doubt, keep less narrative.
+- Coop's plan lists the comments it will delete or move, for approval with the edit. Tidying never changes code or reaches modules coop is not editing.
 
 ```sql
 WITH
@@ -202,6 +204,7 @@ WHERE NOT EXISTS (...)
 - Whether the coop comment rules extend to DAX, M, TMDL, and reports. They cover only SQL modules and table change scripts.
 - What the fence says when the person gave no reason for the change.
 - Where the fence goes in a new module, and how to mark a change that only removes code.
+- When one request changes several places in a module: repeat the why in every fence, or write it once in the first. Until decided, every fence repeats it.
 - Whether earlier one-line `-- coop <date> for <user>: ...` markers move to the history block like a fence.
 - Whether tidying may remove commented-out code. It is not covered by the comment rules above.
 
